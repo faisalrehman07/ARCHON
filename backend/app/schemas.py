@@ -18,6 +18,25 @@ class Plot(BaseModel):
     setback_left_ft: float = Field(default=2, ge=0, le=500)
     setback_right_ft: float = Field(default=2, ge=0, le=500)
 
+    @field_validator("road_direction", mode="before")
+    @classmethod
+    def _road_direction_alias(cls, v):
+        # Accept UI/legacy diagonal labels; layout engine works on cardinal sides.
+        aliases = {"north-east": "East", "north-west": "West",
+                   "south-east": "East", "south-west": "West"}
+        if isinstance(v, str):
+            return aliases.get(v.strip().lower(), v.strip().title())
+        return v
+
+    @field_validator("shape", mode="before")
+    @classmethod
+    def _shape_alias(cls, v):
+        aliases = {"l-shaped": "L-shaped", "l shaped": "L-shaped",
+                   "irregular": "Custom", "corner": "Custom"}
+        if isinstance(v, str):
+            return aliases.get(v.strip().lower(), v.strip().title())
+        return v
+
     @model_validator(mode="after")
     def _setbacks_fit(self):
         if self.setback_left_ft + self.setback_right_ft >= self.width_ft:
@@ -35,6 +54,19 @@ class Budget(BaseModel):
     quality: Literal["Economy", "Standard", "Premium", "Luxury"] = "Standard"
     timeline_months: float = Field(default=12, ge=0, le=120)
     future_expansion: bool = False
+
+    @field_validator("construction_type", mode="before")
+    @classmethod
+    def _construction_type_alias(cls, v):
+        # Accept descriptive UI labels and normalise to canonical engine values.
+        aliases = {"rcc framed": "RCC", "rcc frame": "RCC",
+                   "steel frame": "Steel", "steel framed": "Steel",
+                   "precast / prefab": "Other", "precast": "Other",
+                   "prefab": "Other", "timber / hybrid": "Other",
+                   "timber": "Other", "hybrid": "Other"}
+        if isinstance(v, str):
+            return aliases.get(v.strip().lower(), v.strip())
+        return v
 
 class RoomReq(BaseModel):
     type: str = "custom"

@@ -27,7 +27,7 @@ export const uid = ()=> Math.random().toString(36).slice(2,9)+Date.now().toStrin
 export function defaultSpec():Spec{
   return {
     plot:{length_ft:60,width_ft:40,unit:'ft',road_direction:'East',shape:'Rectangular',setback_front_ft:5,setback_rear_ft:3,setback_left_ft:2,setback_right_ft:2},
-    budget:{amount:8500000,currency:'INR',cost_per_sqft:2200,floors:2,construction_type:'RCC Framed',quality:'Standard',timeline_months:12,future_expansion:true},
+    budget:{amount:8500000,currency:'INR',cost_per_sqft:2200,floors:2,construction_type:'RCC',quality:'Standard',timeline_months:12,future_expansion:true},
     floors:[
       {name:'Ground Floor',rooms:[{type:'living',count:1},{type:'kitchen',count:1},{type:'dining',count:1},{type:'master_bedroom',count:1},{type:'attached_bathroom',count:1},{type:'bathroom',count:1},{type:'staircase',count:1},{type:'utility',count:1}]},
       {name:'First Floor',rooms:[{type:'bedroom',count:2},{type:'bathroom',count:1},{type:'family',count:1},{type:'balcony',count:1},{type:'study',count:1},{type:'staircase',count:1}]}

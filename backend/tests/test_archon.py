@@ -57,6 +57,16 @@ def test_blank_project_gets_defaults(client):
     gen = client.post(f"/projects/{r.json()['id']}/generate", headers=a["headers"], json={})
     assert gen.status_code == 200 and gen.json()["plan"]["floors"]
 
+def test_ui_labels_are_normalised_to_canonical_values():
+    spec = normalize_spec({
+        "plot": {"road_direction": "North-East", "shape": "L-Shaped"},
+        "budget": {"construction_type": "RCC Framed"},
+        "floors": [{"name": "Ground Floor", "rooms": [{"type": "living"}]}]})
+    assert spec["plot"]["road_direction"] == "East"
+    assert spec["plot"]["shape"] == "L-shaped"
+    assert spec["budget"]["construction_type"] == "RCC"
+    assert generate_plan(spec)["floors"]
+
 # ---- layout engine ----
 def test_layout_no_overlap_inside_envelope_setbacks():
     plan = generate_plan(normalize_spec(spec_30x40()))

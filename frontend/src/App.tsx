@@ -305,9 +305,9 @@ function Wizard({initial,notify,onCancel,onDone}:any){
         <Num label="Plot length" suffix="ft" value={spec.plot.length_ft} onChange={(v:number)=>set('plot.length_ft',v)} error={errors.length}/>
         <Num label="Plot width" suffix="ft" value={spec.plot.width_ft} onChange={(v:number)=>set('plot.width_ft',v)} error={errors.width}/>
         <label>Road direction<select value={spec.plot.road_direction} onChange={e=>set('plot.road_direction',e.target.value)}>
-          {['North','East','South','West','North-East','North-West','South-East','South-West'].map(d=><option key={d}>{d}</option>)}</select></label>
+          {['North','East','South','West'].map(d=><option key={d}>{d}</option>)}</select></label>
         <label>Plot shape<select value={spec.plot.shape} onChange={e=>set('plot.shape',e.target.value)}>
-          {['Rectangular','Square','L-Shaped','Irregular','Corner'].map(d=><option key={d}>{d}</option>)}</select></label>
+          {['Rectangular','Square','L-shaped','Custom'].map(d=><option key={d}>{d}</option>)}</select></label>
         <Num label="Setback — front" suffix="ft" value={spec.plot.setback_front_ft} onChange={(v:number)=>set('plot.setback_front_ft',v)}/>
         <Num label="Setback — rear" suffix="ft" value={spec.plot.setback_rear_ft} onChange={(v:number)=>set('plot.setback_rear_ft',v)}/>
         <Num label="Setback — left" suffix="ft" value={spec.plot.setback_left_ft} onChange={(v:number)=>set('plot.setback_left_ft',v)}/>
@@ -329,7 +329,7 @@ function Wizard({initial,notify,onCancel,onDone}:any){
         <Num label="Illustrative rate" suffix={`${spec.budget.currency}/sq ft`} value={spec.budget.cost_per_sqft} onChange={(v:number)=>set('budget.cost_per_sqft',v)} error={errors.rate}/>
         <Num label="Floors planned" value={spec.budget.floors} min={1} onChange={(v:number)=>set('budget.floors',Math.max(1,Math.min(6,v||1)))}/>
         <label>Construction type<select value={spec.budget.construction_type} onChange={e=>set('budget.construction_type',e.target.value)}>
-          {['RCC Framed','Load Bearing','Steel Frame','Precast / Prefab','Timber / Hybrid'].map(c=><option key={c}>{c}</option>)}</select></label>
+          {[['RCC','RCC Framed'],['Load Bearing','Load Bearing'],['Steel','Steel Frame'],['Other','Other (Precast / Timber / Hybrid)']].map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
         <label>Quality tier<select value={spec.budget.quality} onChange={e=>set('budget.quality',e.target.value)}>
           {['Economy','Standard','Premium'].map(c=><option key={c}>{c}</option>)}</select></label>
         <Num label="Timeline" suffix="months" value={spec.budget.timeline_months} onChange={(v:number)=>set('budget.timeline_months',v)} error={errors.timeline}/>
